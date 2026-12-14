@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>错落入场 · Motion</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+  <style>
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(420px, 86%);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 248, 234, 0.06);
+      border: 1px solid rgba(255, 248, 234, 0.1);
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .row .dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffe08a, #c89a3a);
+      flex-shrink: 0;
+    }
+    .row .txt { flex: 1; font-size: 14px; }
+    .row .tag {
+      font-size: 11px;
+      color: var(--gold);
+      border: 1px solid rgba(255, 213, 106, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../../index.html">← 案例首页</a>
+      <span class="crumb">领域：Motion 动画 / 大分类：进场 / 小分类：错落入场</span>
+    </div>
+    <div class="hero">
+      <h1>错落入场</h1>
+      <p>
+        Motion <code>animate</code> + 延迟错落，列表/卡片依次浮入。适合结果列表、支付成功明细、任务完成清单。
+      </p>
+    </div>
+    <div class="stage">
+      <div class="list" id="list">
+        <div class="row" data-i="0"><div class="dot"></div><div class="txt">订单支付成功</div><span class="tag">+¥0</span></div>
+        <div class="row" data-i="1"><div class="dot"></div><div class="txt">抽赏结果已入赏袋</div><span class="tag">×3</span></div>
+        <div class="row" data-i="2"><div class="dot"></div><div class="txt">任务奖励已领取</div><span class="tag">转盘+1</span></div>
+        <div class="row" data-i="3"><div class="dot"></div><div class="txt">邀请好友进度 +1</div><span class="tag">周任</span></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="play">重新播放</button>
+      <a class="btn ghost" href="../../../celebrate/01-confetti/basic-burst/index.html">回到撒花 →</a>
+    </div>
+  </div>
+  <script type="module">
+    import { animate, stagger } from 'https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm';
+
+    const rows = () => [...document.querySelectorAll('.row')];
+
+    const play = async () => {
+      const items = rows();
+      items.forEach((el) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(18px)';
+      });
+      await animate(
+        items,
+        { opacity: 1, y: 0 },
+        {
+          delay: stagger(0.09),
+          duration: 0.45,
+          ease: [0.22, 1, 0.36, 1]
+        }
+      ).finished;
+    };
+
+    document.getElementById('play').onclick = play;
+    play();
+  </script>
+</body>
+</html>

@@ -1,11 +1,12 @@
 # Web 特效案例库 · web-fx-demos
 
 通用前端特效合集，按 **领域 → 大分类 → 小分类** 组织。  
-**不只抽卡**：抽卡开赏是第一个领域；支付反馈、加载、转场、引导、庆祝等会陆续加进来。
+**不只抽卡**：已含抽卡开赏、庆祝撒花、Motion；支付/加载/转场/引导继续扩展。
 
 - 仓库：https://github.com/1043397214/web-fx-demos  
 - 在线：https://1043397214.github.io/web-fx-demos/  
-- 分类约定：[docs/TAXONOMY.md](./docs/TAXONOMY.md)
+- 分类约定：[docs/TAXONOMY.md](./docs/TAXONOMY.md)  
+- 参考：[Motion](https://motion.dev/) · [canvas-confetti](https://www.kirilv.com/canvas-confetti/)
 
 ## 怎么看
 
@@ -21,11 +22,12 @@ npx serve .
 | 领域 | 说明 | 状态 |
 |---|---|---|
 | **抽卡开赏** `gacha-card` | 一番赏 / PLUS / 盲盒开赏 | 已有案例 |
+| **庆祝 / 撒花** `celebrate` | canvas-confetti 中心撒花 / 双侧礼炮 | 已有案例 |
+| **Motion 动画** `motion-fx` | 弹簧跟随、错落入场 | 已有案例 |
 | **支付 / 成功反馈** `pay-feedback` | 支付成功、到账、完成印章 | 规划中 |
 | **加载 / 进度** `loading` | 骨架屏、环形进度、等待条 | 规划中 |
 | **转场 / 切换** `transition` | 页面切入、Tab、弹层 | 规划中 |
 | **引导 / 气泡** `guide` | 新手高亮、气泡、手势 | 规划中 |
-| **庆祝 / 撒花** `celebrate` | 签到连击、升级、活动达成 | 规划中 |
 
 ---
 
@@ -50,6 +52,24 @@ npx serve .
 | B | rare | 蓝色光边 |
 | A | epic | 紫色光边 |
 | Last / SP / 隐藏 | legend | 金色光边 + 震屏 |
+
+---
+
+## 领域 · 庆祝 / 撒花（已实现）
+
+| 大分类 | 小分类 | 效果说明 | Demo | 截图 |
+|---|---|---|---|---|
+| 彩带撒花 | 中心撒花 | 中心爆开，可金色终赏风 | [basic-burst](./demos/celebrate/01-confetti/basic-burst/) | ![](./docs/screenshots/celebrate/01-basic-burst.png) |
+| 彩带撒花 | 双侧礼炮 | 左右斜喷 + 文案弹入 | [side-cannons](./demos/celebrate/01-confetti/side-cannons/) | ![](./docs/screenshots/celebrate/01-side-cannons.png) |
+
+---
+
+## 领域 · Motion 动画（已实现）
+
+| 大分类 | 小分类 | 效果说明 | Demo | 截图 |
+|---|---|---|---|---|
+| 弹簧 | 指针跟随 | spring 追指针 | [pointer-follow](./demos/motion-fx/01-spring/pointer-follow/) | ![](./docs/screenshots/motion-fx/01-pointer-follow.png) |
+| 进场 | 错落入场 | stagger 列表浮入 | [stagger-in](./demos/motion-fx/02-entrance/stagger-in/) | ![](./docs/screenshots/motion-fx/02-stagger-in.png) |
 
 ---
 

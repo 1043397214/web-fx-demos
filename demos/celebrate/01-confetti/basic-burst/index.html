@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>中心撒花 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../../index.html">← 案例首页</a>
+      <span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：中心撒花</span>
+    </div>
+    <div class="hero">
+      <h1>中心撒花 · canvas-confetti</h1>
+      <p>
+        基于 <a href="https://www.kirilv.com/canvas-confetti/" target="_blank" rel="noreferrer">canvas-confetti</a>
+        的轻量庆祝。适合支付成功、签到连击、任务完成。点击舞台或按钮触发。
+      </p>
+    </div>
+    <div class="stage" id="stage" style="cursor:pointer" title="点击撒花"></div>
+    <div class="toolbar">
+      <button id="fire">撒花</button>
+      <button class="ghost" id="fireGold">金色终赏风</button>
+      <a class="btn ghost" href="../side-cannons/index.html">下一个：双侧礼炮 →</a>
+    </div>
+    <p class="hint">依赖 CDN：canvas-confetti。纯 H5 可直接嵌；uni-app 建议仅 H5 条件编译引入。</p>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const fire = (opts = {}) => {
+      confetti({
+        particleCount: 120,
+        spread: 70,
+        origin: { y: 0.55 },
+        colors: opts.gold
+          ? ['#FFD56A', '#FFF3C4', '#C89A3A', '#FFE08A']
+          : ['#FFD56A', '#C9A0FF', '#7EC8FF', '#8DFFB0', '#FF8FAB'],
+        ...opts
+      });
+    };
+    document.getElementById('fire').onclick = () => fire();
+    document.getElementById('fireGold').onclick = () => fire({ gold: true, particleCount: 160, spread: 90 });
+    document.getElementById('stage').onclick = () => fire();
+    setTimeout(() => fire(), 400);
+  </script>
+</body>
+</html>

@@ -36,11 +36,12 @@ docs/screenshots/gacha-card/01-tear-burst.png
 | 领域 ID | 中文名 | 状态 |
 |---|---|---|
 | `gacha-card` | 抽卡开赏 | 已有案例 |
+| `celebrate` | 庆祝 / 撒花 | 已有案例（canvas-confetti） |
+| `motion-fx` | Motion 动画 | 已有案例（Motion CDN） |
 | `pay-feedback` | 支付 / 成功反馈 | 规划中 |
 | `loading` | 加载 / 进度 | 规划中 |
 | `transition` | 转场 / 切换 | 规划中 |
 | `guide` | 引导 / 气泡 | 规划中 |
-| `celebrate` | 庆祝 / 撒花 | 规划中 |
 
 新领域：先在上表登记，再在 `demos/` 下建同名目录，并在首页加导航 pill。
 

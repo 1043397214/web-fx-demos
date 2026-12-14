@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>弹簧跟随指针 · Motion</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+  <style>
+    .dot {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe08a, #c89a3a 55%, #7a5220);
+      box-shadow: 0 0 32px rgba(255, 213, 106, 0.55);
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .stage { touch-action: none; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../../index.html">← 案例首页</a>
+      <span class="crumb">领域：Motion 动画 / 大分类：弹簧 / 小分类：指针跟随</span>
+    </div>
+    <div class="hero">
+      <h1>弹簧跟随指针</h1>
+      <p>
+        使用 <a href="https://motion.dev/" target="_blank" rel="noreferrer">Motion</a>
+        的 spring：光点带速度追指针。适合引导手势、拖拽预览、弹性格局。
+      </p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="dot" id="dot"></div>
+    </div>
+    <div class="toolbar">
+      <a class="btn ghost" href="../../02-entrance/stagger-in/index.html">下一个：错落入场 →</a>
+    </div>
+    <p class="hint">在舞台内移动鼠标 / 手指。CDN：motion ESM。</p>
+  </div>
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm';
+
+    const stage = document.getElementById('stage');
+    const dot = document.getElementById('dot');
+    const rect = () => stage.getBoundingClientRect();
+
+    const place = (clientX, clientY) => {
+      const r = rect();
+      const x = clientX - r.left - 28;
+      const y = clientY - r.top - 28;
+      animate(
+        dot,
+        { x, y },
+        { type: 'spring', stiffness: 220, damping: 18, mass: 0.8 }
+      );
+    };
+
+    // center first
+    requestAnimationFrame(() => {
+      const r = rect();
+      place(r.left + r.width / 2, r.top + r.height / 2);
+    });
+
+    stage.addEventListener('pointermove', (e) => place(e.clientX, e.clientY));
+  </script>
+</body>
+</html>

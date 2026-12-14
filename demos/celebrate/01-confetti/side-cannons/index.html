@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>双侧礼炮 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+  <style>
+    .badge {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-shadow: 0 0 28px rgba(255, 213, 106, 0.7);
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    .badge.on {
+      animation: popIn 0.55s cubic-bezier(.2,.9,.2,1) forwards;
+    }
+    @keyframes popIn {
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../../index.html">← 案例首页</a>
+      <span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：双侧礼炮</span>
+    </div>
+    <div class="hero">
+      <h1>双侧礼炮</h1>
+      <p>左右两侧斜向喷射，更像颁奖/通关。可叠在抽卡「Last 赏揭晓」或支付成功页上。</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="badge" id="badge">通关成功</div>
+    </div>
+    <div class="toolbar">
+      <button id="play">播放礼炮</button>
+      <a class="btn ghost" href="../../../motion-fx/01-spring/pointer-follow/index.html">下一个领域：Motion →</a>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const badge = document.getElementById('badge');
+    const cannon = (x) => confetti({
+      particleCount: 80,
+      angle: x < 0.5 ? 60 : 120,
+      spread: 55,
+      origin: { x, y: 0.7 },
+      colors: ['#FFD56A', '#FFF8EA', '#C9A0FF', '#7EC8FF']
+    });
+    const play = () => {
+      badge.classList.remove('on');
+      void badge.offsetWidth;
+      badge.classList.add('on');
+      cannon(0.12);
+      cannon(0.88);
+      setTimeout(() => {
+        cannon(0.2);
+        cannon(0.8);
+      }, 180);
+    };
+    document.getElementById('play').onclick = play;
+    setTimeout(play, 350);
+  </script>
+</body>
+</html>

@@ -44,7 +44,7 @@
       <h1>Web 特效案例库</h1>
       <p>
         通用前端特效合集，按 <strong>领域 → 大分类 → 小分类</strong> 组织。
-        现在已有「抽卡开赏」；后续会陆续加支付反馈、加载、转场、引导等，不只抽卡。
+        已有「抽卡开赏」「庆祝/撒花」「Motion 动画」；支付、加载、引导等继续扩展。
       </p>
       <p style="color:var(--gold);font-size:14px;margin-top:-12px;">
         GitHub：<a href="https://github.com/1043397214/web-fx-demos">1043397214/web-fx-demos</a>
@@ -54,11 +54,12 @@
 
     <nav class="domain-bar" aria-label="领域导航">
       <a class="domain-pill active" href="#domain-gacha">抽卡开赏</a>
+      <a class="domain-pill" href="#domain-celebrate">庆祝 / 撒花</a>
+      <a class="domain-pill" href="#domain-motion">Motion 动画</a>
       <a class="domain-pill" href="#domain-pay">支付 / 成功反馈</a>
       <a class="domain-pill" href="#domain-loading">加载 / 进度</a>
       <a class="domain-pill" href="#domain-transition">转场 / 切换</a>
       <a class="domain-pill" href="#domain-guide">引导 / 气泡</a>
-      <a class="domain-pill" href="#domain-celebrate">庆祝 / 撒花</a>
     </nav>
 
     <!-- ========== 领域：抽卡开赏（已实现） ========== -->
@@ -232,18 +233,65 @@
       </div>
     </section>
 
-    <section id="domain-celebrate" class="cat-block">
-      <h2>领域 · 庆祝 / 撒花（规划中）</h2>
-      <p class="cat-desc">签到连击、升级、活动达成等轻庆祝。</p>
-      <div class="gallery-grid">
-        <div class="card-link coming">
-          <div class="body">
-            <span class="tag">大分类 · 彩带撒花</span>
-            <h3>Confetti Burst</h3>
-            <p>预留：短促 confetti，可复用到非抽卡场景。</p>
-          </div>
-        </div>
+    <section id="domain-celebrate">
+      <div class="cat-block">
+        <h2>领域 · 庆祝 / 撒花 Celebrate</h2>
+        <p class="cat-desc">基于 <a href="https://www.kirilv.com/canvas-confetti/" target="_blank" rel="noreferrer">canvas-confetti</a>。支付成功、签到、终赏揭晓都可叠。</p>
       </div>
+      <section class="cat-block">
+        <h2 style="font-size:18px;">大分类 · 彩带撒花 Confetti</h2>
+        <div class="gallery-grid">
+          <a class="card-link" href="./demos/celebrate/01-confetti/basic-burst/index.html">
+            <img src="./docs/screenshots/celebrate/01-basic-burst.png" alt="中心撒花" />
+            <div class="body">
+              <span class="tag">小分类 · 中心撒花</span>
+              <h3>Basic Burst</h3>
+              <p>舞台中心爆开一波彩带，可切金色终赏风。</p>
+            </div>
+          </a>
+          <a class="card-link" href="./demos/celebrate/01-confetti/side-cannons/index.html">
+            <img src="./docs/screenshots/celebrate/01-side-cannons.png" alt="双侧礼炮" />
+            <div class="body">
+              <span class="tag">小分类 · 双侧礼炮</span>
+              <h3>Side Cannons</h3>
+              <p>左右斜喷 + 文案弹入，通关/颁奖感更强。</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section id="domain-motion">
+      <div class="cat-block">
+        <h2>领域 · Motion 动画</h2>
+        <p class="cat-desc">基于 <a href="https://motion.dev/" target="_blank" rel="noreferrer">Motion</a>（原 Framer Motion）。弹簧、进场等；管理端 Vue / 独立 H5 更合适。</p>
+      </div>
+      <section class="cat-block">
+        <h2 style="font-size:18px;">大分类 · 弹簧 Spring</h2>
+        <div class="gallery-grid">
+          <a class="card-link" href="./demos/motion-fx/01-spring/pointer-follow/index.html">
+            <img src="./docs/screenshots/motion-fx/01-pointer-follow.png" alt="弹簧跟随指针" />
+            <div class="body">
+              <span class="tag">小分类 · 指针跟随</span>
+              <h3>Pointer Follow</h3>
+              <p>光点带速度追指针，演示 spring 手感。</p>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section class="cat-block">
+        <h2 style="font-size:18px;">大分类 · 进场 Entrance</h2>
+        <div class="gallery-grid">
+          <a class="card-link" href="./demos/motion-fx/02-entrance/stagger-in/index.html">
+            <img src="./docs/screenshots/motion-fx/02-stagger-in.png" alt="错落入场" />
+            <div class="body">
+              <span class="tag">小分类 · 错落入场</span>
+              <h3>Stagger In</h3>
+              <p>列表项依次浮入，适合结果/任务清单。</p>
+            </div>
+          </a>
+        </div>
+      </section>
     </section>
 
     <div class="shot-note">

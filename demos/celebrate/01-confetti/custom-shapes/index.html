@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自定义形状 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：自定义形状</span></div>
+    <div class="hero"><h1>自定义形状 Custom Shapes</h1><p>用 SVG path 做粒子（心形示例）。节日换 path 即可。</p></div>
+    <div class="stage" id="stage" style="cursor:pointer"></div>
+    <div class="toolbar"><button id="run">Run</button><a class="btn ghost" href="../basic-burst/index.html">回到中心撒花 →</a></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    // heart path from confetti docs style
+    const heart = confetti.shapeFromPath({ path: 'M167 72c19,-38 37,-56 75,-56 42,0 76,33 76,75 0,76 -76,150 -151,227 -76,-77 -151,-151 -151,-227 0,-42 34,-75 76,-75 38,0 57,18 75,56z' });
+    const run = () => confetti({
+      shapes: [heart],
+      colors: ['#ff6b9d', '#ff8fab', '#ffe0ea'],
+      particleCount: 50,
+      spread: 70,
+      origin: { y: 0.55 },
+      scalar: 1.4
+    });
+    document.getElementById('run').onclick = run;
+    document.getElementById('stage').onclick = run;
+    run();
+  </script>
+</body></html>

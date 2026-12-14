@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>逼真混合 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：逼真混合</span></div>
+    <div class="hero"><h1>逼真混合 Realistic Look</h1><p>官方做法：多段不同 particleCount / spread / scalar 叠在一起，避免「完美圆锥」假感。</p></div>
+    <div class="stage" id="stage" style="cursor:pointer"></div>
+    <div class="toolbar"><button id="run">Run</button><a class="btn ghost" href="../fireworks/index.html">下一个：烟花 →</a></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    function fire(particleRatio, opts) {
+      confetti({ origin: { y: 0.6 }, ...opts, particleCount: Math.floor(200 * particleRatio) });
+    }
+    const run = () => {
+      fire(0.25, { spread: 26, startVelocity: 55 });
+      fire(0.2, { spread: 60 });
+      fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+      fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+      fire(0.1, { spread: 120, startVelocity: 45 });
+    };
+    document.getElementById('run').onclick = run;
+    document.getElementById('stage').onclick = run;
+    run();
+  </script>
+</body></html>

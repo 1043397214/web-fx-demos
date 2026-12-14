@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>弹性轮播 · Motion</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+  <style>
+    .track { display:flex; gap:14px; will-change:transform; }
+    .slide {
+      flex: 0 0 180px; height: 240px; border-radius: 16px;
+      background: linear-gradient(160deg, rgba(255,213,106,.2), transparent 45%), #1c1524;
+      border: 1px solid rgba(255,248,234,.12); display:grid; place-items:center; font-weight:800; color:var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：Motion / 大分类：UI 组件 / 小分类：弹性轮播</span></div>
+    <div class="hero"><h1>弹性轮播</h1><p>按钮切换卡片位，spring 滑动。对应 Motion Carousel 思路的轻量版。</p></div>
+    <div class="stage" style="overflow:hidden">
+      <div class="track" id="track">
+        <div class="slide">A 赏</div><div class="slide">B 赏</div><div class="slide">C 赏</div><div class="slide">Last</div><div class="slide">SP</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="prev">上一项</button><button id="next">下一项</button>
+      <a class="btn ghost" href="../number-ticker/index.html">下一个：数字滚动 →</a>
+    </div>
+  </div>
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm';
+    const track = document.getElementById('track');
+    let i = 0;
+    const go = (dir) => {
+      i = Math.max(0, Math.min(4, i + dir));
+      animate(track, { x: -i * 194 }, { type: 'spring', stiffness: 260, damping: 28 });
+    };
+    document.getElementById('prev').onclick = () => go(-1);
+    document.getElementById('next').onclick = () => go(1);
+  </script>
+</body></html>

@@ -55,21 +55,34 @@ npx serve .
 
 ---
 
-## 领域 · 庆祝 / 撒花（已实现）
+## 领域 · 庆祝 / 撒花（对齐 [官方示例](https://www.kirilv.com/canvas-confetti/)）
 
-| 大分类 | 小分类 | 效果说明 | Demo | 截图 |
-|---|---|---|---|---|
-| 彩带撒花 | 中心撒花 | 中心爆开，可金色终赏风 | [basic-burst](./demos/celebrate/01-confetti/basic-burst/) | ![](./docs/screenshots/celebrate/01-basic-burst.png) |
-| 彩带撒花 | 双侧礼炮 | 左右斜喷 + 文案弹入 | [side-cannons](./demos/celebrate/01-confetti/side-cannons/) | ![](./docs/screenshots/celebrate/01-side-cannons.png) |
+| 小分类 | Demo |
+|---|---|
+| Basic Cannon | [basic-burst](./demos/celebrate/01-confetti/basic-burst/) |
+| Random Direction | [random-direction](./demos/celebrate/01-confetti/random-direction/) |
+| Realistic Look | [realistic-look](./demos/celebrate/01-confetti/realistic-look/) |
+| Fireworks | [fireworks](./demos/celebrate/01-confetti/fireworks/) |
+| Stars | [stars](./demos/celebrate/01-confetti/stars/) |
+| Snow | [snow](./demos/celebrate/01-confetti/snow/) |
+| School Pride | [school-pride](./demos/celebrate/01-confetti/school-pride/) |
+| Side Cannons | [side-cannons](./demos/celebrate/01-confetti/side-cannons/) |
+| Emoji | [emoji](./demos/celebrate/01-confetti/emoji/) |
+| Custom Shapes | [custom-shapes](./demos/celebrate/01-confetti/custom-shapes/) |
 
 ---
 
-## 领域 · Motion 动画（已实现）
+## 领域 · Motion 动画（对照 [motion.dev/examples](https://motion.dev/examples)）
 
-| 大分类 | 小分类 | 效果说明 | Demo | 截图 |
-|---|---|---|---|---|
-| 弹簧 | 指针跟随 | spring 追指针 | [pointer-follow](./demos/motion-fx/01-spring/pointer-follow/) | ![](./docs/screenshots/motion-fx/01-pointer-follow.png) |
-| 进场 | 错落入场 | stagger 列表浮入 | [stagger-in](./demos/motion-fx/02-entrance/stagger-in/) | ![](./docs/screenshots/motion-fx/02-stagger-in.png) |
+| 大分类 | 小分类 | Demo |
+|---|---|---|
+| 弹簧 | 指针跟随 | [pointer-follow](./demos/motion-fx/01-spring/pointer-follow/) |
+| 进场 | 错落入场 | [stagger-in](./demos/motion-fx/02-entrance/stagger-in/) |
+| 手势 | 按压缩放 | [tap-scale](./demos/motion-fx/03-gestures/tap-scale/) |
+| 手势 | 拖拽回弹 | [drag-card](./demos/motion-fx/03-gestures/drag-card/) |
+| UI | 手风琴 | [accordion](./demos/motion-fx/04-ui/accordion/) |
+| UI | 弹性轮播 | [carousel](./demos/motion-fx/04-ui/carousel/) |
+| UI | 数字滚动 | [number-ticker](./demos/motion-fx/04-ui/number-ticker/) |
 
 ---
 

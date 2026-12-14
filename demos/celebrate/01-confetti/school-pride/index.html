@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>校庆双色 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：校庆双色</span></div>
+    <div class="hero"><h1>校庆双色 School Pride</h1><p>官方双侧固定品牌色连喷。可换成活动主题色 / 品牌色。</p></div>
+    <div class="stage"><div style="font-size:26px;font-weight:900;color:var(--gold)">品牌日</div></div>
+    <div class="toolbar"><button id="run">连喷 2.5 秒</button><a class="btn ghost" href="../emoji/index.html">下一个：Emoji →</a></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const colors = ['#bb0000', '#ffffff'];
+    const run = () => {
+      const end = Date.now() + 2500;
+      (function frame() {
+        confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors });
+        confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    };
+    document.getElementById('run').onclick = run;
+    run();
+  </script>
+</body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>飘雪 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：飘雪</span></div>
+    <div class="hero"><h1>飘雪 Snow</h1><p>全页缓缓下落，氛围向而非爆发向。适合冬季活动页。</p></div>
+    <div class="stage" id="stage"><div style="color:var(--muted)">轻点舞台可补一波</div></div>
+    <div class="toolbar"><button id="run">下 4 秒雪</button><button class="ghost" id="stop">停止</button><a class="btn ghost" href="../school-pride/index.html">下一个：校庆色 →</a></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    let timer = null;
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const flake = () => confetti({
+      particleCount: 2, startVelocity: 0, ticks: 200, gravity: 0.4,
+      origin: { x: Math.random(), y: Math.random() * 0.2 - 0.1 },
+      colors: ['#ffffff', '#e8f4ff', '#cde7ff'], shapes: ['circle'], scalar: Math.random() * 0.6 + 0.4
+    });
+    const run = () => {
+      stop();
+      const end = Date.now() + 4000;
+      timer = setInterval(() => { if (Date.now() > end) stop(); else flake(); }, 40);
+    };
+    document.getElementById('run').onclick = run;
+    document.getElementById('stop').onclick = stop;
+    document.getElementById('stage').onclick = () => { for (let i = 0; i < 12; i++) flake(); };
+    run();
+  </script>
+</body></html>

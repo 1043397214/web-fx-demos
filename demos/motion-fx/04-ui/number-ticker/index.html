@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数字滚动 · Motion</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+  <style>
+    .num { font-size: 64px; font-weight: 900; color: var(--gold); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：Motion / 大分类：UI 组件 / 小分类：数字滚动</span></div>
+    <div class="hero"><h1>数字滚动</h1><p>余额 / 积分 / 抽数变化时用 motion 插值跳动，比瞬间跳变更有反馈。</p></div>
+    <div class="stage"><div class="num" id="num">0</div></div>
+    <div class="toolbar">
+      <button id="run">+1280</button>
+      <button class="ghost" id="reset">归零</button>
+      <a class="btn ghost" href="../../01-spring/pointer-follow/index.html">回到弹簧 →</a>
+    </div>
+  </div>
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm';
+    const el = document.getElementById('num');
+    let value = 0;
+    const setTo = (target) => {
+      const from = value;
+      value = target;
+      animate(from, target, {
+        duration: 0.9,
+        ease: [0.22, 1, 0.36, 1],
+        onUpdate: (v) => { el.textContent = Math.round(v).toLocaleString(); }
+      });
+    };
+    document.getElementById('run').onclick = () => setTo(value + 1280);
+    document.getElementById('reset').onclick = () => setTo(0);
+    setTo(320);
+  </script>
+</body></html>

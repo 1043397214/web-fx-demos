@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>星星 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：星星</span></div>
+    <div class="hero"><h1>星星 Stars</h1><p>官方多段叠加：不同形状/尺寸错峰发射。</p></div>
+    <div class="stage" id="stage" style="cursor:pointer"></div>
+    <div class="toolbar"><button id="run">Run</button><a class="btn ghost" href="../snow/index.html">下一个：飘雪 →</a></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const defaults = { spread: 360, ticks: 60, gravity: 0, decay: 0.94, startVelocity: 20, colors: ['#FFE08A', '#FFF8EA', '#C9A0FF'] };
+    function shoot() {
+      confetti({ ...defaults, particleCount: 30, scalar: 1.2, shapes: ['star'] });
+      confetti({ ...defaults, particleCount: 20, scalar: 0.75, shapes: ['circle'] });
+    }
+    const run = () => { shoot(); setTimeout(shoot, 120); setTimeout(shoot, 240); };
+    document.getElementById('run').onclick = run;
+    document.getElementById('stage').onclick = run;
+    run();
+  </script>
+</body></html>

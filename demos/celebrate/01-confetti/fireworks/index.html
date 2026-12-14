@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>烟花 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：烟花</span></div>
+    <div class="hero"><h1>烟花 Fireworks</h1><p>左右两侧自动连放，中间可放文案。适合活动页背景庆祝。</p></div>
+    <div class="stage" id="stage"><div style="font-size:22px;font-weight:800;color:var(--gold);letter-spacing:.12em">活动进行中</div></div>
+    <div class="toolbar"><button id="run">播放 3 秒</button><button class="ghost" id="stop">停止</button><a class="btn ghost" href="../stars/index.html">下一个：星星 →</a></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    let timer = null;
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const run = () => {
+      stop();
+      const end = Date.now() + 3000;
+      timer = setInterval(() => {
+        if (Date.now() > end) { stop(); return; }
+        confetti({ particleCount: 40, angle: 60, spread: 55, origin: { x: 0, y: 0.65 } });
+        confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 1, y: 0.65 } });
+      }, 280);
+    };
+    document.getElementById('run').onclick = run;
+    document.getElementById('stop').onclick = stop;
+    run();
+  </script>
+</body></html>

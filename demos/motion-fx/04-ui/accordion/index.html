@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>手风琴展开 · Motion</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+  <style>
+    .acc { width: min(480px, 90%); display:flex; flex-direction:column; gap:8px; }
+    .item { border-radius:12px; background:rgba(255,248,234,.06); border:1px solid rgba(255,248,234,.1); overflow:hidden; }
+    .head { padding:14px 16px; cursor:pointer; font-weight:700; display:flex; justify-content:space-between; }
+    .body { height:0; overflow:hidden; }
+    .body-inner { padding:0 16px 14px; color:var(--muted); font-size:13px; line-height:1.6; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：Motion / 大分类：UI 组件 / 小分类：手风琴</span></div>
+    <div class="hero"><h1>手风琴 Accordion</h1><p>高度动画展开/收起。适合规则说明、FAQ、活动细则。</p></div>
+    <div class="stage">
+      <div class="acc" id="acc">
+        <div class="item" data-open="false"><div class="head">抽赏规则 <span>+</span></div><div class="body"><div class="body-inner">支付成功后按箱库存开奖；重复赏品可购买领取或存入魔王柜。</div></div></div>
+        <div class="item" data-open="false"><div class="head">发货说明 <span>+</span></div><div class="body"><div class="body-inner">赏袋满件后申请发货，运费与地址在提交时确认。</div></div></div>
+        <div class="item" data-open="false"><div class="head">PLUS 币 <span>+</span></div><div class="body"><div class="body-inner">福利任务与部分套系可用 PLUS 币抵扣，余额在「我的」查看。</div></div></div>
+      </div>
+    </div>
+    <div class="toolbar"><a class="btn ghost" href="../carousel/index.html">下一个：轮播 →</a></div>
+  </div>
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm';
+    document.querySelectorAll('.item').forEach((item) => {
+      const head = item.querySelector('.head');
+      const body = item.querySelector('.body');
+      const mark = head.querySelector('span');
+      head.onclick = () => {
+        const open = item.dataset.open === 'true';
+        document.querySelectorAll('.item').forEach((other) => {
+          if (other === item) return;
+          other.dataset.open = 'false';
+          other.querySelector('span').textContent = '+';
+          animate(other.querySelector('.body'), { height: 0 }, { duration: 0.28 });
+        });
+        if (open) {
+          item.dataset.open = 'false'; mark.textContent = '+';
+          animate(body, { height: 0 }, { duration: 0.28 });
+        } else {
+          item.dataset.open = 'true'; mark.textContent = '−';
+          body.style.height = 'auto';
+          const h = body.offsetHeight;
+          body.style.height = '0px';
+          animate(body, { height: h }, { duration: 0.32, ease: [0.22,1,0.36,1] }).finished.then(() => { body.style.height = 'auto'; });
+        }
+      };
+    });
+  </script>
+</body></html>

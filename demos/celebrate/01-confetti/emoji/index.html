@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emoji 撒花 · 庆祝/撒花</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：庆祝/撒花 / 大分类：彩带撒花 / 小分类：Emoji</span></div>
+    <div class="hero"><h1>Emoji</h1><p>官方 Emoji 形状：用表情当粒子，节日活动很轻松。</p></div>
+    <div class="stage" id="stage" style="cursor:pointer"></div>
+    <div class="toolbar"><button id="run">撒 Emoji</button><a class="btn ghost" href="../custom-shapes/index.html">下一个：自定义形状 →</a></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const scalar = 2;
+    const uni = confetti.shapeFromText({ text: '🦄', scalar });
+    const pizza = confetti.shapeFromText({ text: '🍕', scalar });
+    const run = () => confetti({
+      shapes: [uni, pizza],
+      scalar,
+      particleCount: 40,
+      spread: 80,
+      origin: { y: 0.55 }
+    });
+    document.getElementById('run').onclick = run;
+    document.getElementById('stage').onclick = run;
+    run();
+  </script>
+</body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>按压缩放 · Motion</title>
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
+  <style>
+    .btn-big {
+      width: 160px; height: 160px; border-radius: 28px; border: 0; cursor: pointer;
+      background: linear-gradient(145deg,#ffe08a,#c89a3a); color:#1a1204; font-weight:900; font-size:20px;
+      box-shadow: 0 16px 40px rgba(200,154,58,.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav"><a href="../../../../index.html">← 案例首页</a><span class="crumb">领域：Motion / 大分类：手势 / 小分类：按压缩放</span></div>
+    <div class="hero"><h1>按压缩放</h1><p>对应 Motion whileHover / whileTap：悬停放大、按下回缩。适合主 CTA。</p></div>
+    <div class="stage"><button class="btn-big" id="btn" type="button">抽赏</button></div>
+    <div class="toolbar"><a class="btn ghost" href="../drag-card/index.html">下一个：拖拽卡片 →</a></div>
+  </div>
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm';
+    const btn = document.getElementById('btn');
+    btn.onpointerenter = () => animate(btn, { scale: 1.08 }, { type: 'spring', stiffness: 320, damping: 18 });
+    btn.onpointerleave = () => animate(btn, { scale: 1 }, { type: 'spring', stiffness: 320, damping: 20 });
+    btn.onpointerdown = () => animate(btn, { scale: 0.94 }, { type: 'spring', stiffness: 400, damping: 22 });
+    btn.onpointerup = () => animate(btn, { scale: 1.08 }, { type: 'spring', stiffness: 320, damping: 18 });
+  </script>
+</body></html>

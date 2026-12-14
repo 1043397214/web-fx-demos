@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CSS 3D 翻牌 · 翻牌类</title>
-  <link rel="stylesheet" href="../../../assets/shared.css" />
+  <link rel="stylesheet" href="../../../../assets/shared.css" />
   <style>
     .stage { perspective: 1000px; }
     .card { width: 180px; height: 252px; cursor: pointer; }
@@ -13,8 +13,8 @@
 <body>
   <div class="page">
     <div class="nav">
-      <a href="../../../index.html">← 案例首页</a>
-      <span class="crumb">大分类：翻牌类 / 小分类：CSS 3D 翻牌</span>
+      <a href="../../../../index.html">← 案例首页</a>
+      <span class="crumb">领域：抽卡开赏 / 大分类：翻牌类 / 小分类：CSS 3D 翻牌</span>
     </div>
     <div class="hero">
       <h1>CSS 3D 翻牌</h1>
@@ -27,7 +27,7 @@
     </div>
   </div>
   <script type="module">
-    import { DEMO_CARDS, createCardEl } from '../../../assets/shared.js';
+    import { DEMO_CARDS, createCardEl } from '../../../../assets/shared.js';
     const card = createCardEl(DEMO_CARDS[2]);
     document.getElementById('stage').appendChild(card);
     const toggle = () => card.classList.toggle('flipped');

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>终赏金光震屏 · 稀有度演出</title>
+  <link rel="stylesheet" href="../../../assets/shared.css" />
+  <style>
+    .stage.quake { animation: quake 0.55s ease-in-out; }
+    @keyframes quake {
+      0%,100% { transform: translate(0,0); }
+      20% { transform: translate(-6px, 3px); }
+      40% { transform: translate(7px, -4px); }
+      60% { transform: translate(-5px, -2px); }
+      80% { transform: translate(4px, 3px); }
+    }
+    .rays {
+      position: absolute;
+      inset: -20%;
+      background: conic-gradient(from 20deg, transparent 0 8%, rgba(255,213,106,0.22) 9% 11%, transparent 12% 20%);
+      opacity: 0;
+      animation: none;
+      pointer-events: none;
+    }
+    .rays.on { animation: spinRays 1.2s linear; opacity: 1; }
+    @keyframes spinRays {
+      from { transform: rotate(0) scale(0.8); opacity: 0.9; }
+      to { transform: rotate(120deg) scale(1.2); opacity: 0; }
+    }
+    .title-pop {
+      position: absolute;
+      top: 18%;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(255,213,106,0.8);
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    .title-pop.on {
+      animation: titleIn 0.8s cubic-bezier(.2,.9,.2,1) forwards;
+    }
+    @keyframes titleIn {
+      0% { opacity: 0; transform: scale(0.6); }
+      40% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .card { width: 170px; height: 238px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../index.html">← 案例首页</a>
+      <span class="crumb">大分类：稀有度演出 / 小分类：终赏金光震屏</span>
+    </div>
+    <div class="hero">
+      <h1>终赏金光震屏</h1>
+      <p>抽到 Last / SP 时加码：黑场压暗 → 金光射线 → 震屏 → 大字「LAST賞」→ 金边卡登场。普通档位不要用这段，避免审美疲劳。</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="rays" id="rays"></div>
+      <div class="title-pop" id="title">LAST賞</div>
+      <div id="slot"></div>
+    </div>
+    <div class="toolbar">
+      <button id="play">播放终赏</button>
+      <a class="btn ghost" href="../../04-deal-waterfall/cascade-deal/index.html">下一个分类：发牌瀑布 →</a>
+    </div>
+  </div>
+  <script type="module">
+    import { DEMO_CARDS, createCardEl, flashBurst, sleep } from '../../../assets/shared.js';
+    const stage = document.getElementById('stage');
+    const slot = document.getElementById('slot');
+    const rays = document.getElementById('rays');
+    const title = document.getElementById('title');
+    const card = createCardEl(DEMO_CARDS[3]);
+    slot.appendChild(card);
+
+    document.getElementById('play').onclick = async () => {
+      card.classList.remove('flipped');
+      title.classList.remove('on');
+      rays.classList.remove('on');
+      stage.classList.remove('quake');
+      stage.style.filter = 'brightness(0.35)';
+      await sleep(220);
+      rays.classList.add('on');
+      flashBurst(stage);
+      stage.classList.add('quake');
+      stage.style.filter = '';
+      title.classList.add('on');
+      await sleep(380);
+      card.classList.add('flipped');
+    };
+    setTimeout(() => document.getElementById('play').click(), 400);
+  </script>
+</body>
+</html>

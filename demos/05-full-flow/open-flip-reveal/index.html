@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>开包→瀑布→翻牌→稀有度 · 完整流程</title>
+  <link rel="stylesheet" href="../../../assets/shared.css" />
+  <style>
+    .skip {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+    .row {
+      position: absolute;
+      inset: 0;
+      perspective: 900px;
+    }
+    .card {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      width: 118px;
+      height: 164px;
+      margin-left: -59px;
+      opacity: 0;
+    }
+    .card.in {
+      animation: flyIn 0.5s cubic-bezier(.2,.85,.2,1) forwards;
+    }
+    @keyframes flyIn {
+      from { opacity: 0; transform: translate(0,-30px) scale(0.7); }
+      to { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); }
+    }
+    .status {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+    .stage.quake { animation: q 0.45s ease-in-out; }
+    @keyframes q {
+      0%,100%{transform:translate(0,0)}
+      25%{transform:translate(-5px,2px)}
+      75%{transform:translate(5px,-2px)}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../index.html">← 案例首页</a>
+      <span class="crumb">大分类：完整流程 / 小分类：开包→瀑布→翻牌→稀有度</span>
+    </div>
+    <div class="hero">
+      <h1>完整开赏流程（推荐接入版）</h1>
+      <p>串起前四类：撕包爆开 → 瀑布发牌 → 按稀有度顺序翻牌 → Last 额外金光震屏。手办盲盒一番赏/PLUS 抽赏结果页可直接对标这段节奏。</p>
+    </div>
+    <div class="stage" id="stage">
+      <button class="skip ghost" id="skip" type="button">跳过</button>
+      <div class="pack" id="pack"></div>
+      <div class="row" id="row"></div>
+      <div class="status" id="status">点击下方开始</div>
+    </div>
+    <div class="toolbar">
+      <button id="play">完整播放</button>
+      <button class="ghost" id="reset">重置</button>
+    </div>
+    <div class="shot-note">
+      接入建议：支付成功拿到 <code>results[]</code> 后弹出全屏遮罩跑本流程；结束后再弹「去赏袋」。支持「跳过」直接揭开全部。
+    </div>
+  </div>
+  <script type="module">
+    import { DEMO_CARDS, createCardEl, flashBurst, sleep } from '../../../assets/shared.js';
+
+    const stage = document.getElementById('stage');
+    const pack = document.getElementById('pack');
+    const row = document.getElementById('row');
+    const status = document.getElementById('status');
+    const offsets = [
+      { x: -210, y: 80 },
+      { x: -70, y: 120 },
+      { x: 70, y: 120 },
+      { x: 210, y: 80 }
+    ];
+    const delayOf = r => ({ common: 260, rare: 420, epic: 620, legend: 900 }[r] || 300);
+
+    let nodes = [];
+    let aborted = false;
+    let running = false;
+
+    const setStatus = t => { status.textContent = t; };
+
+    const reset = () => {
+      aborted = true;
+      running = false;
+      pack.className = 'pack';
+      pack.style.display = '';
+      row.innerHTML = '';
+      nodes = [];
+      stage.classList.remove('quake');
+      setStatus('点击下方开始');
+    };
+
+    const revealAll = () => {
+      nodes.forEach(el => el.classList.add('flipped', 'in'));
+      setStatus('全部揭晓');
+    };
+
+    const play = async () => {
+      if (running) return;
+      reset();
+      aborted = false;
+      running = true;
+
+      nodes = DEMO_CARDS.map((card, i) => {
+        const el = createCardEl(card);
+        el.style.setProperty('--tx', `${offsets[i].x}px`);
+        el.style.setProperty('--ty', `${offsets[i].y}px`);
+        row.appendChild(el);
+        return el;
+      });
+
+      setStatus('开包中…');
+      await sleep(350);
+      if (aborted) return;
+      flashBurst(stage);
+      pack.classList.add('torn');
+      await sleep(480);
+      if (aborted) return;
+      pack.style.display = 'none';
+
+      setStatus('发牌…');
+      for (const el of nodes) {
+        if (aborted) return;
+        el.classList.add('in');
+        await sleep(110);
+      }
+
+      setStatus('揭晓中…');
+      for (const el of nodes) {
+        if (aborted) return;
+        const rarity = el.dataset.rarity;
+        if (rarity === 'legend') {
+          setStatus('LAST賞！');
+          stage.classList.remove('quake');
+          void stage.offsetWidth;
+          stage.classList.add('quake');
+          flashBurst(stage);
+          await sleep(180);
+        }
+        el.classList.add('flipped');
+        await sleep(delayOf(rarity));
+      }
+      setStatus('开赏完成');
+      running = false;
+    };
+
+    document.getElementById('play').onclick = play;
+    document.getElementById('reset').onclick = reset;
+    document.getElementById('skip').onclick = () => {
+      aborted = true;
+      running = false;
+      pack.style.display = 'none';
+      if (!nodes.length) {
+        nodes = DEMO_CARDS.map((card, i) => {
+          const el = createCardEl(card);
+          el.style.setProperty('--tx', `${offsets[i].x}px`);
+          el.style.setProperty('--ty', `${offsets[i].y}px`);
+          row.appendChild(el);
+          return el;
+        });
+      }
+      revealAll();
+    };
+    setTimeout(play, 400);
+  </script>
+</body>
+</html>

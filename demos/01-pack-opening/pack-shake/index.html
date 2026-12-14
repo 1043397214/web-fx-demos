@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>卡包抖动待开 · 开包类</title>
+  <link rel="stylesheet" href="../../../assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../index.html">← 案例首页</a>
+      <span class="crumb">大分类：开包类 / 小分类：卡包抖动待开</span>
+    </div>
+    <div class="hero">
+      <h1>卡包抖动待开</h1>
+      <p>开赏前的蓄力感：卡包轻微抖动 + 光边呼吸，点击后进入爆开。适合抽赏按钮按下后、结果返回前的等待态。</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="pack shake" id="pack" title="点击停止抖动并爆开"></div>
+    </div>
+    <div class="toolbar">
+      <button id="replay">重新播放</button>
+      <a class="btn ghost" href="../tear-burst/index.html">下一个：撕包爆开 →</a>
+    </div>
+    <p class="hint">效果要点：无限 shake → 点击移除 shake 并加 torn → 爆开淡出。</p>
+  </div>
+  <script type="module">
+    import { flashBurst } from '../../../assets/shared.js';
+    const pack = document.getElementById('pack');
+    const stage = document.getElementById('stage');
+    const reset = () => {
+      pack.className = 'pack shake';
+      pack.style.display = '';
+    };
+    const open = () => {
+      if (!pack.classList.contains('shake')) return;
+      pack.classList.remove('shake');
+      flashBurst(stage);
+      pack.classList.add('torn');
+      setTimeout(() => { pack.style.display = 'none'; }, 520);
+    };
+    pack.addEventListener('click', open);
+    document.getElementById('replay').addEventListener('click', reset);
+  </script>
+</body>
+</html>

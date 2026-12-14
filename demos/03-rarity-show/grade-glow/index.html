@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>档位光边对照 · 稀有度演出</title>
+  <link rel="stylesheet" href="../../../assets/shared.css" />
+  <style>
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 720px;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card { width: 100%; height: auto; aspect-ratio: 5/7; }
+    .label {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../index.html">← 案例首页</a>
+      <span class="crumb">大分类：稀有度演出 / 小分类：档位光边对照</span>
+    </div>
+    <div class="hero">
+      <h1>档位光边对照</h1>
+      <p>把一番赏 <code>C / B / A / Last</code> 映射到 common → rare → epic → legend 四档光边，方便产品对齐视觉层级。</p>
+    </div>
+    <div class="stage" style="height:auto;padding:12px 0 28px;">
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="toolbar">
+      <a class="btn ghost" href="../legend-burst/index.html">下一个：终赏金光震屏 →</a>
+    </div>
+  </div>
+  <script type="module">
+    import { DEMO_CARDS, createCardEl } from '../../../assets/shared.js';
+    const grid = document.getElementById('grid');
+    DEMO_CARDS.forEach(card => {
+      const wrap = document.createElement('div');
+      const el = createCardEl(card, { flipped: true });
+      wrap.appendChild(el);
+      const label = document.createElement('div');
+      label.className = `label color-${card.rarity}`;
+      label.textContent = `${card.grade} → ${card.rarity}`;
+      wrap.appendChild(label);
+      grid.appendChild(wrap);
+    });
+  </script>
+</body>
+</html>

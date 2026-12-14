@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>撕包爆开 · 开包类</title>
+  <link rel="stylesheet" href="../../../assets/shared.css" />
+  <style>
+    .foil {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      width: 190px;
+      height: 28px;
+      margin-left: -95px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #d4af6a, #fff3c4, #d4af6a);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      transform-origin: left center;
+      z-index: 3;
+    }
+    .foil.peel {
+      animation: peel 0.7s ease-in forwards;
+    }
+    @keyframes peel {
+      0% { transform: rotate(0) translateX(0); opacity: 1; }
+      100% { transform: rotate(-28deg) translateX(40px) translateY(-30px); opacity: 0; }
+    }
+    .sparks span {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffe08a;
+      left: 50%;
+      top: 45%;
+      opacity: 0;
+    }
+    .sparks.on span {
+      animation: spark 0.7s ease-out forwards;
+    }
+    .sparks.on span:nth-child(1) { --x: -80px; --y: -60px; animation-delay: 0.02s; }
+    .sparks.on span:nth-child(2) { --x: 70px; --y: -50px; animation-delay: 0.05s; }
+    .sparks.on span:nth-child(3) { --x: -40px; --y: 70px; animation-delay: 0.08s; }
+    .sparks.on span:nth-child(4) { --x: 90px; --y: 40px; animation-delay: 0.04s; }
+    .sparks.on span:nth-child(5) { --x: 10px; --y: -90px; animation-delay: 0.1s; }
+    .sparks.on span:nth-child(6) { --x: -100px; --y: 20px; animation-delay: 0.06s; }
+    @keyframes spark {
+      0% { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../index.html">← 案例首页</a>
+      <span class="crumb">大分类：开包类 / 小分类：撕包爆开</span>
+    </div>
+    <div class="hero">
+      <h1>撕包爆开</h1>
+      <p>模拟 TCG 撕箔条：封口条掀起 → 火花四散 → 卡包爆开消失。对应「支付成功 / 开奖接口返回」瞬间的第一段演出。</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="foil" id="foil"></div>
+      <div class="pack" id="pack"></div>
+      <div class="sparks" id="sparks">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="play">播放撕包</button>
+      <button class="ghost" id="replay">重置</button>
+      <a class="btn ghost" href="../../02-card-flip/css-3d-flip/index.html">下一个分类：翻牌 →</a>
+    </div>
+    <p class="hint">节奏：0ms 撕箔 → 280ms 火花 → 420ms 爆开。可嵌进 uni-app 全屏遮罩第一幕。</p>
+  </div>
+  <script type="module">
+    import { flashBurst, sleep } from '../../../assets/shared.js';
+    const pack = document.getElementById('pack');
+    const foil = document.getElementById('foil');
+    const sparks = document.getElementById('sparks');
+    const stage = document.getElementById('stage');
+    let busy = false;
+
+    const reset = () => {
+      busy = false;
+      pack.className = 'pack';
+      pack.style.display = '';
+      foil.className = 'foil';
+      sparks.classList.remove('on');
+    };
+
+    const play = async () => {
+      if (busy) return;
+      busy = true;
+      reset();
+      await sleep(30);
+      foil.classList.add('peel');
+      await sleep(280);
+      sparks.classList.add('on');
+      flashBurst(stage);
+      await sleep(140);
+      pack.classList.add('torn');
+      await sleep(520);
+      pack.style.display = 'none';
+      busy = false;
+    };
+
+    document.getElementById('play').addEventListener('click', play);
+    document.getElementById('replay').addEventListener('click', reset);
+    pack.addEventListener('click', play);
+    setTimeout(play, 500);
+  </script>
+</body>
+</html>

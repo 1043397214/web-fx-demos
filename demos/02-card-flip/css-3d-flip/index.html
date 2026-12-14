@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSS 3D 翻牌 · 翻牌类</title>
+  <link rel="stylesheet" href="../../../assets/shared.css" />
+  <style>
+    .stage { perspective: 1000px; }
+    .card { width: 180px; height: 252px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../index.html">← 案例首页</a>
+      <span class="crumb">大分类：翻牌类 / 小分类：CSS 3D 翻牌</span>
+    </div>
+    <div class="hero">
+      <h1>CSS 3D 翻牌</h1>
+      <p>perspective + rotateY 双面卡模板。点击翻转；正面按稀有度上色光边。可直接套到单抽结果页。</p>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="toolbar">
+      <button id="flip">翻转</button>
+      <a class="btn ghost" href="../sequential-flip/index.html">下一个：顺序翻牌 →</a>
+    </div>
+  </div>
+  <script type="module">
+    import { DEMO_CARDS, createCardEl } from '../../../assets/shared.js';
+    const card = createCardEl(DEMO_CARDS[2]);
+    document.getElementById('stage').appendChild(card);
+    const toggle = () => card.classList.toggle('flipped');
+    card.addEventListener('click', toggle);
+    document.getElementById('flip').addEventListener('click', toggle);
+  </script>
+</body>
+</html>

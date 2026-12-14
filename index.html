@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>抽卡特效案例库 · Gacha Card FX Demos</title>
+  <link rel="stylesheet" href="./assets/shared.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <h1>抽卡特效案例库</h1>
+      <p>
+        面向一番赏 / PLUS / 盲盒开赏的前端特效合集。按<strong>大分类 → 小分类</strong>组织，每个案例可直接点开演示。
+        适合抄节奏与视觉层级，再嵌进 uni-app / H5。
+      </p>
+      <p style="color:var(--gold);font-size:14px;margin-top:-12px;">
+        GitHub：<a href="https://github.com/1043397214/gacha-card-fx-demos">1043397214/gacha-card-fx-demos</a>
+      </p>
+    </div>
+
+    <section class="cat-block" id="cat-pack">
+      <h2>一、开包类 Pack Opening</h2>
+      <p class="cat-desc">支付成功 / 开奖返回前的「拆包」第一幕：蓄力、撕箔、爆开。</p>
+      <div class="gallery-grid">
+        <a class="card-link" href="./demos/01-pack-opening/pack-shake/index.html">
+          <img src="./docs/screenshots/01-pack-shake.png" alt="卡包抖动待开" />
+          <div class="body">
+            <span class="tag">小分类 · 卡包抖动待开</span>
+            <h3>Pack Shake</h3>
+            <p>开赏前抖动蓄力，点击后爆开。适合接口等待态。</p>
+          </div>
+        </a>
+        <a class="card-link" href="./demos/01-pack-opening/tear-burst/index.html">
+          <img src="./docs/screenshots/01-tear-burst.png" alt="撕包爆开" />
+          <div class="body">
+            <span class="tag">小分类 · 撕包爆开</span>
+            <h3>Tear Burst</h3>
+            <p>撕箔条 → 火花 → 卡包爆开，TCG 开包第一感。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat-block" id="cat-flip">
+      <h2>二、翻牌类 Card Flip</h2>
+      <p class="cat-desc">结果揭晓核心：单张 3D 翻面、多抽顺序揭开。</p>
+      <div class="gallery-grid">
+        <a class="card-link" href="./demos/02-card-flip/css-3d-flip/index.html">
+          <img src="./docs/screenshots/02-css-3d-flip.png" alt="CSS 3D 翻牌" />
+          <div class="body">
+            <span class="tag">小分类 · CSS 3D 翻牌</span>
+            <h3>CSS 3D Flip</h3>
+            <p>perspective + rotateY 双面模板，点击翻转。</p>
+          </div>
+        </a>
+        <a class="card-link" href="./demos/02-card-flip/sequential-flip/index.html">
+          <img src="./docs/screenshots/02-sequential-flip.png" alt="顺序翻牌" />
+          <div class="body">
+            <span class="tag">小分类 · 顺序翻牌</span>
+            <h3>Sequential Flip</h3>
+            <p>多抽逐张翻开，稀有度越高停顿越长。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat-block" id="cat-rarity">
+      <h2>三、稀有度演出 Rarity Show</h2>
+      <p class="cat-desc">把 C/B/A/Last 映射到光边与终赏特写，拉开爽感差距。</p>
+      <div class="gallery-grid">
+        <a class="card-link" href="./demos/03-rarity-show/grade-glow/index.html">
+          <img src="./docs/screenshots/03-grade-glow.png" alt="档位光边对照" />
+          <div class="body">
+            <span class="tag">小分类 · 档位光边对照</span>
+            <h3>Grade Glow</h3>
+            <p>四档光边一眼对齐产品档位视觉层级。</p>
+          </div>
+        </a>
+        <a class="card-link" href="./demos/03-rarity-show/legend-burst/index.html">
+          <img src="./docs/screenshots/03-legend-burst.png" alt="终赏金光震屏" />
+          <div class="body">
+            <span class="tag">小分类 · 终赏金光震屏</span>
+            <h3>Legend Burst</h3>
+            <p>Last 专属：射线、震屏、大字登场。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat-block" id="cat-deal">
+      <h2>四、发牌瀑布 Deal / Waterfall</h2>
+      <p class="cat-desc">开包后卡牌甩出铺开，再进入翻牌。</p>
+      <div class="gallery-grid">
+        <a class="card-link" href="./demos/04-deal-waterfall/cascade-deal/index.html">
+          <img src="./docs/screenshots/04-cascade-deal.png" alt="瀑布发牌" />
+          <div class="body">
+            <span class="tag">小分类 · 瀑布发牌</span>
+            <h3>Cascade Deal</h3>
+            <p>中心甩出到扇形落点，多抽铺开很有仪式感。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat-block" id="cat-full">
+      <h2>五、完整流程 Full Flow</h2>
+      <p class="cat-desc">推荐接入手办盲盒抽赏结果页的完整节奏串。</p>
+      <div class="gallery-grid">
+        <a class="card-link" href="./demos/05-full-flow/open-flip-reveal/index.html">
+          <img src="./docs/screenshots/05-open-flip-reveal.png" alt="完整开赏流程" />
+          <div class="body">
+            <span class="tag">小分类 · 开包→瀑布→翻牌→稀有度</span>
+            <h3>Open → Deal → Flip → Reveal</h3>
+            <p>一条龙演示，带跳过。最适合直接对标线上抽赏。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="shot-note">
+      本地预览：在仓库根目录执行 <code>npx serve .</code> 或任意静态服务器，打开首页即可。<br />
+      分类说明与截图索引见 <a href="./README.md">README.md</a>。
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>顺序翻牌 · 翻牌类</title>
+  <link rel="stylesheet" href="../../../assets/shared.css" />
+  <style>
+    .row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      perspective: 900px;
+    }
+    .card { width: 120px; height: 168px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <a href="../../../index.html">← 案例首页</a>
+      <span class="crumb">大分类：翻牌类 / 小分类：顺序翻牌</span>
+    </div>
+    <div class="hero">
+      <h1>顺序翻牌（多抽）</h1>
+      <p>五抽 / 十连时逐张揭开：普通卡快翻，A/Last 停留更久。稀有度越高，翻开间隔越长。</p>
+    </div>
+    <div class="stage">
+      <div class="row" id="row"></div>
+    </div>
+    <div class="toolbar">
+      <button id="play">顺序揭开</button>
+      <button class="ghost" id="reset">盖回</button>
+      <a class="btn ghost" href="../../03-rarity-show/grade-glow/index.html">下一个分类：稀有度 →</a>
+    </div>
+  </div>
+  <script type="module">
+    import { DEMO_CARDS, createCardEl, sleep } from '../../../assets/shared.js';
+    const row = document.getElementById('row');
+    const cards = DEMO_CARDS.map(c => createCardEl(c));
+    cards.forEach(el => row.appendChild(el));
+
+    const delayOf = rarity => ({
+      common: 280, uncommon: 360, rare: 480, epic: 650, legend: 900
+    }[rarity] || 300);
+
+    document.getElementById('reset').onclick = () => {
+      cards.forEach(c => c.classList.remove('flipped'));
+    };
+    document.getElementById('play').onclick = async () => {
+      for (const el of cards) el.classList.remove('flipped');
+      await sleep(200);
+      for (const el of cards) {
+        el.classList.add('flipped');
+        await sleep(delayOf(el.dataset.rarity));
+      }
+    };
+  </script>
+</body>
+</html>
